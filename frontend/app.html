@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b13">
+  <meta name="robots" content="noindex,nofollow">
+  <title>CÍRCULO · Tu espacio privado</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Círculo inicio"><span class="brand-mark">◉</span><span>CÍRCULO</span></a>
+    <div class="top-actions"><span class="private-label"><i></i> ESPACIO PRIVADO</span><button class="avatar" aria-label="Perfil">G</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-caption">TU ESPACIO</div>
+      <button class="nav-item active" data-view="inicio"><span>⌂</span> Inicio</button>
+      <button class="nav-item" data-view="conexiones"><span>✧</span> Conexiones <b class="count">2</b></button>
+      <button class="nav-item" data-view="mensajes"><span>◌</span> Mensajes <b class="count">3</b></button>
+      <button class="nav-item" data-view="multimedia"><span>▷</span> Multimedia</button>
+      <div class="side-caption side-lower">TU CONTROL</div>
+      <button class="nav-item" data-view="privacidad"><span>◇</span> Privacidad</button>
+      <button class="nav-item" data-view="ajustes"><span>⚙</span> Ajustes</button>
+      <div class="sidebar-note"><span class="shield">⬡</span><strong>Tu intimidad importa</strong><small>Vos decidís qué compartir, con quién y cuándo.</small></div>
+    </aside>
+    <main id="main">
+      <section class="view active" id="view-inicio">
+        <div class="eyebrow">TU CÍRCULO · <span>UN ESPACIO PROPIO</span></div>
+        <h1>Las conexiones<br><em>empiezan acá.</em></h1>
+        <p class="intro">Un lugar para conocer, conversar y compartir a tu manera. Sin exposición pública. Sin apuros.</p>
+        <div class="hero-actions"><button class="primary" data-go="conexiones">Explorar conexiones <span>↗</span></button><button class="secondary" data-go="privacidad">Mis controles</button></div>
+        <div class="section-head"><div><div class="eyebrow">TU ACTIVIDAD</div><h2>Tu espacio, hoy</h2></div><span class="live-dot">PRIVADO POR DEFECTO</span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon violet">✧</span><strong>02</strong><small>Conexiones aceptadas</small></article>
+          <article class="stat-card"><span class="stat-icon cyan">◌</span><strong>03</strong><small>Conversaciones</small></article>
+          <article class="stat-card"><span class="stat-icon pink">♡</span><strong>01</strong><small>Invitación pendiente</small></article>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">PARA EMPEZAR</div><h2>Elegí tu próximo paso</h2></div></div>
+        <div class="action-grid">
+          <button class="action-card" data-go="conexiones"><span class="action-symbol">✧</span><strong>Conocer personas</strong><small>Intereses compartidos y aceptación mutua.</small><b>Ver conexiones ↗</b></button>
+          <button class="action-card" data-go="multimedia"><span class="action-symbol cyan">▷</span><strong>Compartir multimedia</strong><small>Un espacio privado para tus archivos y videos.</small><b>Abrir reproductor ↗</b></button>
+          <button class="action-card" data-go="mensajes"><span class="action-symbol pink">◌</span><strong>Ir a mensajes</strong><small>Conversaciones individuales y grupales.</small><b>Abrir mensajes ↗</b></button>
+        </div>
+        <p class="demo-note">Vista de diseño en desarrollo · Los datos mostrados son ilustrativos, no corresponden a personas reales.</p>
+      </section>
+      <section class="view" id="view-conexiones"><div class="eyebrow">DESCUBRIR · CON CONSENTIMIENTO</div><h1>Conexiones <em>mutuas.</em></h1><p class="intro">Los perfiles no son públicos. Una conexión solo existe cuando ambas personas la aceptan.</p><div class="empty-state"><span>✧</span><h2>Tu próximo encuentro empieza con una invitación.</h2><p>Acá vas a poder descubrir perfiles privados, expresar interés y aceptar o rechazar invitaciones sin presión.</p><button class="secondary" data-go="privacidad">Ver reglas de privacidad</button></div></section>
+      <section class="view" id="view-mensajes"><div class="eyebrow">CONVERSACIONES · SOLO PARTICIPANTES</div><h1>Mensajes <em>privados.</em></h1><p class="intro">Chats individuales y grupales con controles claros para cada participante.</p><div class="empty-state"><span>◌</span><h2>Tus conversaciones van a vivir acá.</h2><p>El chat real se habilitará al completar autenticación, almacenamiento seguro y controles de bloqueo y consentimiento.</p></div></section>
+      <section class="view" id="view-multimedia"><div class="eyebrow">VIDEO · AUDIO · TRADUCCIÓN</div><h1>Ver y escuchar <em>a tu manera.</em></h1><p class="intro">Un reproductor pensado para contenido propio o compartido con permiso.</p><div class="player-card"><div class="player-screen"><span class="play">▷</span><span class="player-label">REPRODUCTOR CÍRCULO</span></div><div class="player-controls"><span>Subtítulos</span><button class="chip selected">Español</button><button class="chip">Original</button><button class="chip">Doble</button></div><p>La transcripción, traducción sincronizada y doblaje al español argentino se integrarán en la siguiente etapa.</p></div></section>
+      <section class="view" id="view-privacidad"><div class="eyebrow">SEGURIDAD · VOS TENÉS EL CONTROL</div><h1>Tu intimidad, <em>tus reglas.</em></h1><p class="intro">La privacidad no es un ajuste escondido: es la base de CÍRCULO.</p><div class="privacy-list"><article><span>⬡</span><div><strong>Perfiles privados</strong><small>Sin directorios públicos ni indexación en buscadores.</small></div><b>Base</b></article><article><span>♡</span><div><strong>Consentimiento revocable</strong><small>Podés retirar permisos y salir de una conexión.</small></div><b>Base</b></article><article><span>▣</span><div><strong>Contenido protegido</strong><small>Archivos privados, permisos por conversación y enlaces temporales.</small></div><b>En desarrollo</b></article><article><span>⛨</span><div><strong>Bloquear y denunciar</strong><small>Herramientas accesibles para frenar contactos no deseados.</small></div><b>En desarrollo</b></article></div></section>
+      <section class="view" id="view-ajustes"><div class="eyebrow">PREFERENCIAS</div><h1>Tu experiencia, <em>a tu modo.</em></h1><p class="intro">Estamos preparando tus controles de cuenta, notificaciones, voz y accesibilidad.</p><div class="empty-state"><span>⚙</span><h2>Configuración en desarrollo</h2><p>La configuración de seguridad y cuenta se habilitará junto con el sistema de autenticación.</p></div></section>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Navegación principal"><button class="active" data-view="inicio">⌂<small>Inicio</small></button><button data-view="conexiones">✧<small>Conexiones</small></button><button data-view="mensajes">◌<small>Mensajes</small></button><button data-view="multimedia">▷<small>Media</small></button><button data-view="privacidad">◇<small>Privacidad</small></button></nav>
+  <script src="app.js"></script>
+</body>
+</html>
