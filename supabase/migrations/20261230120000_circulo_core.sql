@@ -33,8 +33,10 @@ alter table public.connections enable row level security;
 create policy "connections_read_member" on public.connections for select to authenticated using((select auth.uid()) in(user_a,user_b));
 create policy "connections_create_mutual" on public.connections for insert to authenticated with check(
  (select auth.uid()) in(user_a,user_b)
- and exists(select 1 from public.interest_signals i where i.from_user_id=user_a and i.to_user_id=user_b and i.status='accepted')
- and exists(select 1 from public.interest_signals i where i.from_user_id=user_b and i.to_user_id=user_a and i.status='accepted')
+ and exists(select 1 from public.interest_signals i
+   where i.from_user_id=user_a and i.to_user_id=user_b and i.status='accepted' and i.to_user_id=(select auth.uid()))
+ or exists(select 1 from public.interest_signals i
+   where i.from_user_id=user_b and i.to_user_id=user_a and i.status='accepted' and i.to_user_id=(select auth.uid()))
 );
 grant select,insert on public.connections to authenticated;
 create table if not exists public.messages (
