@@ -23,3 +23,4 @@ jobs:
           test -s frontend/circulo.js
           test -s supabase/migrations/202612300001_circulo_real_mvp.sql
           test -s supabase/migrations/202612300002_circulo_privacy_hardening.sql
+          test -s supabase/migrations/202612300003_circulo_consent_edge_cases.sql
