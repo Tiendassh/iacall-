@@ -1,0 +1,26 @@
+name: CIRCULO MVP checks
+on:
+  push:
+    branches: [feat/circulo-real-mvp]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser JavaScript syntax
+        run: node --check frontend/circulo.js
+      - name: Check Render build script syntax
+        run: bash -n render-build.sh
+      - name: Verify required app assets
+        run: |
+          test -s frontend/real.html
+          test -s frontend/circulo.css
+          test -s frontend/circulo.js
+          test -s supabase/migrations/202612300001_circulo_real_mvp.sql
+          test -s supabase/migrations/202612300002_circulo_privacy_hardening.sql
+          test -s supabase/migrations/202612300003_circulo_consent_edge_cases.sql

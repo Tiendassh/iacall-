@@ -1,40 +1,33 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b12">
-  <meta name="robots" content="noindex,nofollow">
-  <title>CÍRCULO — espacio privado</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090b12;--panel:#121725;--line:#252d40;--text:#f3f5fb;--muted:#a2abc0;--accent:#8b7cff;--cyan:#55d9e8}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#20204a 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-    main{width:min(100% - 32px,680px);margin:0 auto;padding:12vh 0 48px}.mark{width:54px;height:54px;border:1px solid #55517d;border-radius:18px;display:grid;place-items:center;color:var(--cyan);font-size:26px;box-shadow:0 0 36px #7164ff30}
-    h1{font-size:clamp(2.4rem,10vw,4.2rem);letter-spacing:.12em;margin:28px 0 8px}p{color:var(--muted)}.lead{font-size:1.15rem;max-width:540px}
-    .panel{margin-top:30px;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#171e30ed,#101522ed);box-shadow:0 22px 80px #0006}
-    .pill{display:inline-flex;border:1px solid #45416c;color:#c8c1ff;padding:5px 11px;border-radius:99px;font-size:.78rem;letter-spacing:.06em}
-    ul{padding-left:20px;color:#d6dced}li{margin:9px 0}.notice{font-size:.86rem;border-left:3px solid var(--cyan);padding-left:12px}
-    footer{margin-top:28px;color:#778198;font-size:.8rem}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090811"><meta name="robots" content="noindex,nofollow">
+<title>CÍRCULO — Conocerse de verdad</title><link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main>
-    <div class="mark" aria-hidden="true">◉</div>
-    <span class="pill">ESPACIO PRIVADO · 18+</span>
-    <h1>CÍRCULO</h1>
-    <p class="lead">Conexiones reales, conversaciones privadas y libertad para compartir, siempre con consentimiento.</p>
-    <section class="panel">
-      <h2>Un espacio bajo tus reglas</h2>
-      <ul>
-        <li>Perfiles privados y conexiones aceptadas por ambas partes.</li>
-        <li>Chats individuales y grupales con controles claros.</li>
-        <li>Fotos y videos con permisos por conversación.</li>
-        <li>Reproductor con transcripción y subtítulos en español.</li>
-        <li>Bloqueo, denuncia y revocación de permisos.</li>
-      </ul>
-      <p class="notice">CÍRCULO está en desarrollo. El acceso real se habilitará cuando estén listas la autenticación, la verificación de edad y las protecciones de privacidad.</p>
-    </section>
-    <footer>Acceso restringido. No se publican perfiles ni contenido.</footer>
-  </main>
-</body>
-</html>
+<header><a class="brand" href="#" aria-label="Círculo">CÍRCULO</a><div class="header-right"><span id="userBadge" class="muted"></span><button id="logoutBtn" class="quiet hidden">Salir</button></div></header>
+<main>
+<section id="authView" class="auth-wrap">
+ <div class="eyebrow">UN ESPACIO PRIVADO PARA SER VOS</div><h1>Todos llevamos<br><em>algo dentro.</em></h1>
+ <p class="lead">Conocé personas por lo que piensan, sienten y desean compartir. Sin mostrarlo todo. Sin apuro.</p>
+ <div class="panel auth-panel">
+  <div class="tabs"><button class="tab active" data-auth="login">Ingresar</button><button class="tab" data-auth="signup">Crear cuenta</button></div>
+  <form id="authForm"><label>Correo electrónico</label><input id="email" type="email" autocomplete="email" required placeholder="vos@correo.com"><label>Contraseña</label><input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="Mínimo 8 caracteres"><div id="signupFields" class="hidden"><label>Cómo querés que te llamen</label><input id="displayName" maxlength="40" placeholder="Tu nombre o seudónimo"><label class="check"><input id="adult" type="checkbox"> Confirmo que tengo 18 años o más y acepto las reglas de CÍRCULO.</label></div><button id="authSubmit" class="primary wide" type="submit">Ingresar</button></form>
+  <div class="or">o</div><button id="googleBtn" class="google wide">Continuar con Google</button>
+  <p id="authMsg" class="message" role="status"></p><p class="tiny">Tu perfil empieza privado. La confirmación de mayoría de edad es una declaración, no una verificación de identidad.</p>
+ </div>
+</section>
+<section id="appView" class="hidden">
+ <div class="welcome"><div><div class="eyebrow">TU ESPACIO, A TU RITMO</div><h1 id="hello">Hola.</h1><p>Primero conocé mundos. Después decidís qué compartir.</p></div></div>
+ <nav class="nav"><button class="active" data-page="discover">Descubrir</button><button data-page="profile">Mi mundo</button><button data-page="interest">Te tiraron ficha <span id="interestCount" class="count"></span></button><button data-page="connections">Conexiones</button></nav>
+ <section id="discoverPage" class="page active"><div class="section-head"><div><div class="eyebrow">EXPLORACIÓN PRIVADA</div><h2>Personas por descubrir</h2></div><button id="refreshBtn" class="quiet">Actualizar ↻</button></div><div id="people" class="people-grid"><p class="muted">Cargando perfiles…</p></div></section>
+ <section id="profilePage" class="page"><div class="eyebrow">TU PERFIL · LO CONTROLÁS VOS</div><h2>Mi mundo</h2><div class="panel"><form id="profileForm"><label>¿Cómo querés que te llamen?</label><input id="pName" maxlength="40" required><label>Contá algo de vos</label><textarea id="pBio" rows="3" maxlength="500" placeholder="Una pequeña presentación…"></textarea><label>Intereses (separados por coma)</label><input id="pInterests" placeholder="Cine, música, charlas…"><label class="check"><input id="pDiscoverable" type="checkbox"> Permitir que otras personas adultas descubran mi perfil</label><p class="notice">🔒 Tu correo y tus datos de acceso nunca se muestran en tu perfil. No publiques información íntima ni datos de contacto.</p><button class="primary" type="submit">Guardar mi mundo</button><p id="profileMsg" class="message"></p></form></div></section>
+ <section id="interestPage" class="page"><div class="eyebrow">SEÑALES PRIVADAS</div><h2>Te tiraron ficha</h2><div id="inbox" class="stack"><p class="muted">Cargando…</p></div><h3>Señales que enviaste</h3><div id="outbox" class="stack"></div></section>
+ <section id="connectionsPage" class="page"><div class="eyebrow">CUANDO EL INTERÉS ES MUTUO</div><h2>Conexiones</h2><div class="panel"><h3>ChatlaLink · Salas privadas y multimedia</h3><p>Para continuar con voz, archivos y salas compartidas, abrí ChatlaLink.</p><a class="primary" href="https://charla.laclaveargentina.shop/" target="_blank" rel="noopener noreferrer">Abrir ChatlaLink ↗</a><p class="tiny">Se abre en otra pestaña. La vinculación automática de cada conexión con su sala privada todavía requiere integrar ambos servicios.</p></div><div class="connection-layout"><div id="connectionList" class="stack"></div><div class="panel chat-panel"><div id="chatTitle" class="chat-title">Elegí una conexión para conversar</div><div id="messages" class="messages"></div><form id="messageForm" class="send-row"><input id="messageText" maxlength="2000" placeholder="Escribí algo…" disabled><button class="primary" disabled>Enviar</button></form></div></div></section>
+</section>
+<div id="toast" class="toast" role="status"></div>
+</main>
+<footer> CÍRCULO · Conocerse de verdad · Privacidad y consentimiento primero </footer>
+<script type="module" src="./app.js"></script>
+</body></html>
