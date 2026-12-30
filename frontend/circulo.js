@@ -69,7 +69,7 @@
       const seeking=[...document.querySelectorAll('input[name="seeking"]:checked')].map(x=>x.value);
       if(!seeking.length)throw new Error("Elegí al menos una preferencia.");
       const payload={id:user.id,display_name:$("display-name").value.trim(),age:Number($("age").value),gender:$("gender").value,seeking_genders:seeking,city:$("city").value.trim(),bio:$("bio").value.trim(),adult_attested_at:myProfile?.adult_attested_at||new Date().toISOString()};
-      const {error}=await supa.from("profiles").upsert(payload,{onConflict:"id"});if(error)throw error;
+      const saveResult=myProfile?await supa.from("profiles").update(payload).eq("id",user.id):await supa.from("profiles").insert(payload);if(saveResult.error)throw saveResult.error;
       const file=$("avatar").files[0];
       if(file){if(file.size>5*1024*1024)throw new Error("La foto supera el límite de 5 MB.");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Formato de foto no permitido.");
         const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=user.id+"/avatar."+ext;
